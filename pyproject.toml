@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cachyos-update-impact-analyzer"
+version = "0.1.0"
+description = "Pre-flight risk, ABI, kernel/module coherence, and ALPM hook impact analyzer for CachyOS and Arch Linux updates."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "Sancho-soft" }
+]
+keywords = ["cachyos", "archlinux", "pacman", "alpm", "update", "analyzer", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+
+[project.urls]
+Homepage = "https://github.com/Sancho-soft/CachyOS-Update-Impact-Analyzer"
+Repository = "https://github.com/Sancho-soft/CachyOS-Update-Impact-Analyzer"
+Issues = "https://github.com/Sancho-soft/CachyOS-Update-Impact-Analyzer/issues"
+
+[project.scripts]
+cachy-impact = "cachyos_impact.cli:main"
+cachy-impact-gui = "cachyos_impact.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

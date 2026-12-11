@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CachyOS Update Impact Analyzer
+GenericName=Pre-flight Update Analyzer
+Comment=Analyze CachyOS update risk, kernel/NVIDIA coherence, ALPM hooks, and AUR ABI health
+Exec=cachy-impact-gui
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;Settings;
+Keywords=cachyos;pacman;update;alpm;kernel;nvidia;

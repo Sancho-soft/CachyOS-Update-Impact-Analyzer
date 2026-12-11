@@ -1,0 +1,36 @@
+# Maintainer: Sancho-soft
+pkgname=cachyos-update-impact-analyzer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Pre-flight risk, ABI, kernel/module coherence, and ALPM hook impact analyzer for CachyOS updates"
+arch=('any')
+url="https://github.com/Sancho-soft/CachyOS-Update-Impact-Analyzer"
+license=('MIT')
+depends=('python' 'pacman')
+makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
+optdepends=(
+  'pyside6: native Qt6 desktop GUI (cachy-impact-gui)'
+  'pacman-contrib: checkupdates support for safe non-root sync checks'
+  'expac: fast repo priority and size metadata enrichment'
+  'snapper: Btrfs snapshot protection detection'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  PYTHONPATH=src python -m unittest discover -s tests -v
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 packaging/cachy-impact.desktop "$pkgdir/usr/share/applications/cachy-impact.desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

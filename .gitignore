@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / distribution
+*.egg-info/
+.eggs/
+dist/
+build/
+pkg/
+src/*.egg-info/
+*.pkg.tar.zst
+
+# Virtual environments & caches
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated local reports & editor files
+report.html
+impact-report.*
+.DS_Store
+*.swp
+
+# Local AI agent skills
+.agents/

@@ -1,0 +1,13 @@
+# Realistic moderate CachyOS rolling-update sample
+amd-ucode 20261110-1 -> 20261201-1
+bash 5.3.20-2 -> 5.3.20-3
+cachyos-ananicy-rules 1:1.1.50-1 -> 1:1.1.52-1
+cachyos-settings 1:1.4.5-1 -> 1:1.4.6-1
+firefox 145.0-1 -> 145.0.1-1
+glibc 2.44+r78+gfcfb867c58ab-1 -> 2.44+r80+g1111aaaa-1
+hyprland 0.57.2-1.1 -> 0.57.3-1.1
+mesa 3:26.3.1-5 -> 3:26.3.2-1
+pipewire 1:1.6.11-2 -> 1:1.6.12-1
+systemd 259.1-1 -> 259.2-1
+systemd-libs 259.1-1 -> 259.2-1
+waybar 0.14.0-1 -> 0.14.1-1
